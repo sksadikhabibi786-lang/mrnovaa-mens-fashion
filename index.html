@@ -262,6 +262,9 @@ main#home{padding-bottom:10px}
  #product-detail .related-info{display:block!important;padding:9px}
  #product-detail .related-open{display:block!important}
 }
+
+/* Amazon-inspired catalog controls */
+.catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:6px}.catalog-results{font-size:11px;color:var(--muted);font-weight:600}.catalog-controls{display:flex;align-items:center;gap:10px}.catalog-controls label{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted)}.catalog-controls select{height:34px;max-width:155px;padding:0 9px;border:1px solid #d9cedb;border-radius:4px;background:#fff;color:var(--ink);font:inherit}.catalog-controls button{height:34px;padding:0 12px;border:1px solid var(--purple);border-radius:4px;background:#fff;color:var(--purple);font-size:10px;font-weight:700;cursor:pointer}@media(max-width:620px){.catalog-toolbar{display:block;padding:10px;margin-bottom:12px}.catalog-results{margin-bottom:9px}.catalog-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}.catalog-controls label{display:block;font-size:9px}.catalog-controls select{display:block;width:100%;max-width:none;margin-top:4px;font-size:10px;padding:0 5px}.catalog-controls button{align-self:end;padding:0 8px;font-size:9px}}
 </style>
 </head>
 <body>
@@ -318,6 +321,7 @@ main#home{padding-bottom:10px}
     <div class="promo"><div><h2>Made to Measure</h2><p>Personalised fit, made for you</p><a class="btn" href="#custom">EXPLORE →</a></div></div>
    </div>
    <section class="section" id="new"><div class="sectionhead"><h2>Trending Now</h2><a class="textlink" href="#new">View All →</a></div>
+    <div class="catalog-toolbar" aria-label="Product filters"><div class="catalog-results" id="catalog-results">Showing 7 products</div><div class="catalog-controls"><label>Category <select id="catalog-category"><option value="">All categories</option><option value="shirts">Shirts</option><option value="trousers">Trousers</option><option value="kurtas">Kurtas</option><option value="suits">Suits</option><option value="t-shirts">T-Shirts</option><option value="accessories">Accessories</option></select></label><label>Sort by <select id="catalog-sort"><option value="featured">Featured</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="name">Name: A to Z</option></select></label><button type="button" id="catalog-clear">Clear</button></div></div>
     <div class="products" id="shopify-products">
      <article class="product"><img class="product-image" src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80" alt="Sample shirt"><div class="tag">Preview item</div><h3>Shopify connection pending</h3><div class="price">Live products will load here</div></article>
      <article class="product"><img class="product-image" src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80" alt="Sample trousers"><div class="tag">Preview item</div><h3>Classic Fit Trousers</h3><div class="price">Connect Shopify to load price</div></article>
@@ -439,12 +443,16 @@ main#home{padding-bottom:10px}
  const grid=document.getElementById('shopify-products'),main=document.querySelector('main'),detail=document.getElementById('product-detail'),footer=document.querySelector('.footer'),mobilebar=document.querySelector('.mobilebar');
  if(!grid||!main||!detail)return;
  let filter='';
+ let sortMode='featured';
  let wishlist=JSON.parse(localStorage.getItem('mrnovaa_demo_wishlist')||'[]');
  let cart=JSON.parse(localStorage.getItem('mrnovaa_demo_cart')||'[]');
  function saveCart(){localStorage.setItem('mrnovaa_demo_cart',JSON.stringify(cart));const count=cart.reduce((n,x)=>n+x.qty,0);document.querySelectorAll('a[href="#demo-cart"]').forEach(a=>{const b=a.querySelector('b');if(b)b.textContent=count?'♧ '+count:'♧'});}
  const money=n=>'₹'+Number(n).toLocaleString('en-IN');
  function render(){
-  const list=products.filter(p=>!filter||p.type.toLowerCase().includes(filter)||p.title.toLowerCase().includes(filter));
+  let list=products.filter(p=>!filter||p.type.toLowerCase().includes(filter)||p.title.toLowerCase().includes(filter));
+  if(sortMode==='price-low')list=[...list].sort((a,b)=>a.price-b.price);else if(sortMode==='price-high')list=[...list].sort((a,b)=>b.price-a.price);else if(sortMode==='name')list=[...list].sort((a,b)=>a.title.localeCompare(b.title));
+  const count=document.getElementById('catalog-results');if(count)count.textContent='Showing '+list.length+' of '+products.length+' products';
+  const category=document.getElementById('catalog-category');if(category&&category.value!==filter)category.value=filter;
   grid.innerHTML=list.length?list.map(p=>'<article class="product" data-demo-handle="'+p.handle+'"><button type="button" class="heart demo-heart '+(wishlist.includes(p.handle)?'saved':'')+'" data-demo-wish="'+p.handle+'" aria-label="'+(wishlist.includes(p.handle)?'Remove from wishlist':'Add to wishlist')+'">'+(wishlist.includes(p.handle)?'♥':'♡')+'</button><a href="#product/'+p.handle+'" class="product-open" data-demo-open="'+p.handle+'"><img class="product-image" src="'+p.image+'" alt="'+p.title+'" loading="lazy"><div class="tag">Demo preview</div><h3>'+p.title+'</h3><div class="price">'+money(p.price)+'</div></a></article>').join(''):'<p class="status">No demo products match this selection. <button type="button" class="textlink" data-demo-clear>View all products</button></p>';
   const heading=document.querySelector('#new .sectionhead h2');if(heading)heading.textContent=filter?'Showing: '+filter.replace(/\\b\\w/g,x=>x.toUpperCase()):'Trending Now';
  }
@@ -481,6 +489,9 @@ main#home{padding-bottom:10px}
  });
  window.addEventListener('popstate',()=>{const m=location.hash.match(/^#product\/(.+)$/);if(m)open(decodeURIComponent(m[1]));else back()});
  const form=document.getElementById('searchForm');if(form)form.addEventListener('submit',e=>{e.preventDefault();filter=(document.getElementById('searchInput').value||'').trim().toLowerCase();render();document.getElementById('new').scrollIntoView({behavior:'smooth'})});
+ const categoryControl=document.getElementById('catalog-category');if(categoryControl)categoryControl.addEventListener('change',()=>{filter=categoryControl.value;render()});
+ const sortControl=document.getElementById('catalog-sort');if(sortControl)sortControl.addEventListener('change',()=>{sortMode=sortControl.value;render()});
+ const clearControl=document.getElementById('catalog-clear');if(clearControl)clearControl.addEventListener('click',()=>{filter='';sortMode='featured';if(sortControl)sortControl.value='featured';const search=document.getElementById('searchInput');if(search)search.value='';render()});
  document.addEventListener('change',e=>{const input=e.target.closest('[data-demo-qty]');if(!input)return;const line=cart.find(x=>x.handle===input.getAttribute('data-demo-qty'));if(!line)return;line.qty=Math.max(1,Math.min(10,Number(input.value)||1));saveCart();openDemoCart();});
  render();saveCart();
  const status=document.getElementById('shopify-status');if(status)status.textContent='Demo preview loaded: 7 sample fashion products. Cart and checkout are disabled.';
