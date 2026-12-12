@@ -401,10 +401,12 @@ main#home{padding-bottom:10px}
  const grid=document.getElementById('shopify-products'),main=document.querySelector('main'),detail=document.getElementById('product-detail'),footer=document.querySelector('.footer'),mobilebar=document.querySelector('.mobilebar');
  if(!grid||!main||!detail)return;
  let filter='';
+ let wishlist=JSON.parse(localStorage.getItem('mrnovaa_demo_wishlist')||'[]');
  const money=n=>'₹'+Number(n).toLocaleString('en-IN');
  function render(){
   const list=products.filter(p=>!filter||p.type.toLowerCase().includes(filter)||p.title.toLowerCase().includes(filter));
-  grid.innerHTML=list.length?list.map(p=>'<article class="product" data-demo-handle="'+p.handle+'"><a href="#product/'+p.handle+'" class="product-open" data-demo-open="'+p.handle+'"><img class="product-image" src="'+p.image+'" alt="'+p.title+'" loading="lazy"><div class="tag">Demo preview</div><h3>'+p.title+'</h3><div class="price">'+money(p.price)+'</div></a></article>').join(''):'<p class="status">No demo products in this category.</p>';
+  grid.innerHTML=list.length?list.map(p=>'<article class="product" data-demo-handle="'+p.handle+'"><button type="button" class="heart demo-heart '+(wishlist.includes(p.handle)?'saved':'')+'" data-demo-wish="'+p.handle+'" aria-label="'+(wishlist.includes(p.handle)?'Remove from wishlist':'Add to wishlist')+'">'+(wishlist.includes(p.handle)?'♥':'♡')+'</button><a href="#product/'+p.handle+'" class="product-open" data-demo-open="'+p.handle+'"><img class="product-image" src="'+p.image+'" alt="'+p.title+'" loading="lazy"><div class="tag">Demo preview</div><h3>'+p.title+'</h3><div class="price">'+money(p.price)+'</div></a></article>').join(''):'<p class="status">No demo products match this selection. <button type="button" class="textlink" data-demo-clear>View all products</button></p>';
+  const heading=document.querySelector('#new .sectionhead h2');if(heading)heading.textContent=filter?'Showing: '+filter.replace(/\\b\\w/g,x=>x.toUpperCase()):'Trending Now';
  }
  function open(handle){
   const p=products.find(x=>x.handle===handle);if(!p)return;
@@ -421,6 +423,8 @@ main#home{padding-bottom:10px}
  }
  function back(){detail.classList.remove('active');main.style.display='block';if(footer)footer.style.display='';if(mobilebar)mobilebar.style.display='';history.replaceState({},'',location.pathname+location.search);window.scrollTo(0,0)}
  document.addEventListener('click',function(e){
+  const wish=e.target.closest('[data-demo-wish]');if(wish){e.preventDefault();e.stopPropagation();const h=wish.getAttribute('data-demo-wish');wishlist=wishlist.includes(h)?wishlist.filter(x=>x!==h):[...wishlist,h];localStorage.setItem('mrnovaa_demo_wishlist',JSON.stringify(wishlist));render();return}
+  const clear=e.target.closest('[data-demo-clear],#new .sectionhead .textlink');if(clear){e.preventDefault();filter='';const input=document.getElementById('searchInput');if(input)input.value='';render();document.getElementById('new').scrollIntoView({behavior:'smooth'});return}
   const a=e.target.closest('[data-demo-open]');if(a){e.preventDefault();open(a.getAttribute('data-demo-open'));return}
   const b=e.target.closest('#detail-back');if(b){e.preventDefault();back();return}
   const cat=e.target.closest('.categories a,.side-links a');if(cat){const label=cat.textContent.trim().toLowerCase();const map={'shirts':'shirts','trousers':'trousers','kurtas':'kurtas','suits':'suits','suits & blazers':'suits','t-shirts':'t-shirts','accessories':'accessories','men':''};if(Object.prototype.hasOwnProperty.call(map,label)){e.preventDefault();filter=map[label];render();document.getElementById('new').scrollIntoView({behavior:'smooth'})}}
