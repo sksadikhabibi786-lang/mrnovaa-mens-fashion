@@ -440,6 +440,7 @@ main#home{padding-bottom:10px}
  });
  window.addEventListener('popstate',()=>{const m=location.hash.match(/^#product\/(.+)$/);if(m)open(decodeURIComponent(m[1]));else back()});
  const form=document.getElementById('searchForm');if(form)form.addEventListener('submit',e=>{e.preventDefault();filter=(document.getElementById('searchInput').value||'').trim().toLowerCase();render();document.getElementById('new').scrollIntoView({behavior:'smooth'})});
+ document.addEventListener('change',e=>{const input=e.target.closest('[data-demo-qty]');if(!input)return;const line=cart.find(x=>x.handle===input.getAttribute('data-demo-qty'));if(!line)return;line.qty=Math.max(1,Math.min(10,Number(input.value)||1));saveCart();openDemoCart();});
  render();saveCart();
  const status=document.getElementById('shopify-status');if(status)status.textContent='Demo preview loaded: 7 sample fashion products. Cart and checkout are disabled.';
  const initial=location.hash.match(/^#product\/(.+)$/);if(initial)open(decodeURIComponent(initial[1]));
