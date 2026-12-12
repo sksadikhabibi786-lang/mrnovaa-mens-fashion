@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#60195f">
+<title>MR.NOVAA | The Everyday Style Store</title>
+<meta name="description" content="Shop men's shirts, trousers, kurtas, suits and everyday essentials. Discover custom stitching and alteration services at MR.NOVAA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#60195f;--purple2:#7c267b;--lav:#e4b9e3;--ink:#211a22;--muted:#756c76;--line:#eee7ef;--soft:#fbf7fb;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#fff}a{color:inherit;text-decoration:none}button{font:inherit}
+.topbar{height:34px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 4.2%;font-size:10px;letter-spacing:.25px}.topbar .left,.topbar .right{display:flex;gap:20px;align-items:center}.topbar a{opacity:.95}
+.header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #2a102a0a}
+.mainhead{height:78px;padding:0 4.2%;display:grid;grid-template-columns:245px minmax(240px,1fr) 245px;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--purple)}.monogram{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;line-height:.9;letter-spacing:-5px}.brandname{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;letter-spacing:1px}.tagline{font-size:9px;letter-spacing:1px;color:#6d5b6d;margin-top:3px}
+.search{height:40px;border:1px solid #d9cedb;border-radius:5px;display:flex;max-width:560px;width:100%;margin:auto;overflow:hidden}.search input{border:0;outline:0;flex:1;padding:0 15px;font-size:12px;min-width:0}.search button{width:48px;background:var(--purple);color:#fff;border:0;font-size:18px}
+.actions{display:flex;justify-content:flex-end;gap:23px}.action{font-size:10px;text-align:center;display:grid;gap:2px;min-width:38px}.action b{font-size:21px;font-weight:400;line-height:1.1}
+.navrow{height:43px;border-top:1px solid var(--line);display:flex;align-items:center;gap:30px;padding:0 4.2%;font-size:11px;font-weight:700}.navrow a:hover{color:var(--purple)}.allcats{background:var(--purple);color:#fff;padding:12px 17px;border-radius:4px;margin-right:4px}
+.hero-wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,.88fr);gap:10px;margin:16px auto 0;width:92%}.hero{min-height:395px;background:linear-gradient(90deg,rgba(19,10,20,.68),rgba(19,10,20,.04)),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1600&q=85') center 35%/cover;display:flex;align-items:center;color:#fff;padding:7%}.hero-copy{max-width:510px}.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:10px;color:#f2dff2}.hero h1{font:600 clamp(40px,5vw,65px)/1.05 'Playfair Display',serif;margin:17px 0 12px}.hero p{font-size:13px;line-height:1.75;max-width:370px;color:#f4edf3}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--purple);color:#fff;border:1px solid var(--purple);padding:13px 23px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:13px;transition:.2s}.btn:hover{background:var(--purple2)}.btn.white{background:#fff;color:var(--purple);border-color:#fff}
+.hero-side{display:grid;grid-template-rows:1fr 1fr;gap:10px}.side-card{position:relative;min-height:190px;overflow:hidden;background:#e9ddeb}.side-card img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.side-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#27122a99,transparent)}.side-copy{position:absolute;z-index:1;top:24px;left:22px;color:#fff}.side-copy h3{font:600 24px 'Playfair Display';margin:0 0 5px}.side-copy p{font-size:11px;margin:0}.side-copy .btn{padding:9px 13px;margin-top:12px;font-size:9px}
+.benefits{width:92%;margin:14px auto 0;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);background:#fff}.benefit{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 8px;border-right:1px solid var(--line);color:var(--purple)}.benefit:last-child{border:0}.benefit .ico{font-size:23px}.benefit strong{display:block;color:var(--ink);font-size:10px}.benefit small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+.section{width:92%;margin:47px auto}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.sectionhead h2{font:600 29px 'Playfair Display';margin:0;color:var(--purple)}.sectionhead p{margin:0;color:var(--muted);font-size:11px}.textlink{font-size:11px;color:var(--purple);font-weight:700}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{height:160px;position:relative;overflow:hidden;background:#eee}.cat img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.cat:hover img{transform:scale(1.06)}.cat span{position:absolute;bottom:0;left:0;right:0;text-align:center;padding:12px 5px 10px;color:#fff;background:linear-gradient(transparent,#170c19c9);font:600 17px 'Playfair Display'}
+.promo-strip{width:92%;margin:38px auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}.promo{min-height:150px;padding:24px 4%;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;background:linear-gradient(100deg,#40113f,#8c3989)}.promo:nth-child(2){background:linear-gradient(100deg,#281d31,#6d5678)}.promo h2{font:600 27px 'Playfair Display';margin:0 0 5px}.promo p{font-size:11px;margin:0}.promo .btn{background:#fff;color:var(--purple);border-color:#fff;padding:9px 13px;white-space:nowrap}
+.products{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.product{min-width:0;position:relative}.product-image{width:100%;aspect-ratio:4/5;object-fit:cover;background:#f2edf2;display:block}.product .heart{position:absolute;top:9px;right:9px;background:#fff;border:0;border-radius:50%;width:28px;height:28px;font-size:16px;cursor:pointer}.product .tag{font-size:9px;color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-top:9px}.product h3{font-size:12px;font-weight:500;margin:5px 0}.product .price{font-size:13px;font-weight:700}.product .compare{font-size:10px;color:#8d858d;text-decoration:line-through;margin-left:5px;font-weight:400}.status{font-size:11px;color:var(--muted);margin-top:15px;min-height:16px}
+.service{width:92%;margin:42px auto;background:linear-gradient(90deg,#321334ee,#32133455),url('https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=1600&q=80') center/cover;color:#fff;padding:38px 5%;display:flex;justify-content:space-between;align-items:center;gap:18px}.service h2{font:600 31px 'Playfair Display';margin:0 0 7px}.service p{font-size:12px;margin:0;color:#f1e9f1}
+.footer{background:#211a22;color:#fff;padding:42px 4% 24px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:25px}.footer h4{font-size:12px;margin:0 0 13px}.footer p,.footer a{font-size:10px;color:#cbbfca;line-height:2}.footer .brand{color:#fff}.copyright{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:17px;color:#b9adb8;font-size:9px}
+.mobilebar{display:none}
+@media(max-width:900px){.mainhead{grid-template-columns:180px 1fr 150px;gap:12px}.actions{gap:10px}.navrow{gap:17px}.hero-wrap,.benefits,.section,.promo-strip,.service{width:94%}.categories{grid-template-columns:repeat(3,1fr)}.cat{height:175px}.products{grid-template-columns:repeat(3,1fr)}.footer{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.topbar{height:29px;padding:0 3%;font-size:8px}.topbar .left{gap:8px}.topbar .left span:nth-child(2),.topbar .right a:nth-child(2){display:none}.mainhead{height:65px;padding:0 4%;grid-template-columns:1fr auto;gap:10px}.brand{gap:9px}.monogram{font-size:32px}.brandname{font-size:17px}.tagline{font-size:7px}.search{grid-column:1/-1;grid-row:2;height:36px;display:none}.actions{gap:13px}.action{font-size:8px;min-width:28px}.action b{font-size:19px}.navrow{height:39px;overflow:auto;white-space:nowrap;gap:19px;padding:0 4%;font-size:10px}.allcats{padding:10px 12px}.hero-wrap{width:100%;margin-top:0;display:block}.hero{min-height:430px;padding:8%;background-position:58% center}.hero h1{font-size:48px}.hero p{font-size:12px;max-width:280px}.hero-side{display:none}.benefits{width:100%;grid-template-columns:repeat(3,1fr);margin:0;border-left:0;border-right:0}.benefit{padding:11px 3px;gap:5px}.benefit:nth-child(4),.benefit:nth-child(5){display:none}.benefit .ico{font-size:19px}.benefit strong{font-size:9px}.benefit small{font-size:8px}.section{width:92%;margin:37px auto}.sectionhead h2{font-size:25px}.sectionhead p{display:none}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{height:128px}.cat span{font-size:14px;padding:9px 3px}.promo-strip{width:92%;grid-template-columns:1fr;gap:9px;margin:28px auto}.promo{min-height:125px;padding:20px 5%}.promo h2{font-size:23px}.promo p{font-size:10px}.products{grid-template-columns:repeat(2,1fr);gap:20px 11px}.product h3{font-size:11px}.product .price{font-size:12px}.service{width:100%;padding:30px 6%;display:block}.service h2{font-size:26px}.footer{grid-template-columns:1fr 1fr;padding:32px 5% 20px}.footer>div:first-child{grid-column:1/-1}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;height:56px;background:#fff;border-top:1px solid var(--line);z-index:30;justify-content:space-around;align-items:center}.mobilebar a{font-size:9px;text-align:center;color:var(--purple)}.mobilebar b{display:block;font-size:19px;font-weight:400}.copyright{margin-bottom:52px}}
+
+.product-detail{display:none;width:92%;margin:34px auto 60px;grid-template-columns:1.05fr .95fr;gap:38px;min-height:480px}
+.product-detail.active{display:grid}
+.detail-image{width:100%;aspect-ratio:4/5;object-fit:cover;background:#f2edf2}
+.detail-info{padding:18px 0}
+.detail-back{border:0;background:none;color:var(--purple);font-weight:700;padding:0 0 22px;cursor:pointer}
+.detail-kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--purple)}
+.detail-info h1{font:600 36px 'Playfair Display';margin:10px 0}
+.detail-price{font-size:22px;font-weight:700;margin:18px 0}
+.detail-desc{font-size:13px;line-height:1.8;color:var(--muted);white-space:pre-line}
+.detail-options{margin:22px 0;display:grid;gap:8px;max-width:320px}
+.detail-options label{font-size:11px;font-weight:700}
+.detail-options select,.detail-options input{height:42px;border:1px solid #d9cedb;background:#fff;padding:0 12px;font:inherit}
+.detail-buy{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.detail-buy input{width:65px;height:45px;border:1px solid #d9cedb;padding:0 10px}
+.detail-buy .btn{margin:0;cursor:pointer}
+.detail-message{font-size:11px;color:var(--muted);margin-top:12px}
+@media(max-width:620px){.product-detail{width:92%;grid-template-columns:1fr;gap:14px;margin:22px auto 50px}.detail-info{padding:4px 0}.detail-info h1{font-size:29px}.detail-image{aspect-ratio:4/4.5}}
+
+
+/* Reference-inspired luxury catalog layout */
+:root{--purple:#35105f;--purple2:#5b2b91;--lav:#eee8fa;--ink:#21182a;--muted:#746b7d;--line:#e9e3ef;--soft:#f8f6fb}
+body{background:#fbfaff;color:var(--ink)}
+.storefront-layout{display:grid;grid-template-columns:188px minmax(0,1fr);min-height:100vh}
+.sidebar{background:linear-gradient(180deg,#301052,#4a2375);color:#fff;min-height:100vh;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 13px;z-index:30}
+.side-brand{text-align:center;padding:5px 0 27px;border-bottom:1px solid #ffffff24;margin-bottom:15px}
+.side-brand .monogram{display:block;font-size:36px;letter-spacing:-4px;color:#fff}
+.side-brand strong{display:block;font:700 17px 'Playfair Display';letter-spacing:2px}
+.side-brand small{font-size:8px;letter-spacing:3px;color:#d7c5ef}
+.side-label{font-size:8px;letter-spacing:2px;color:#cbb8e3;margin:10px 8px}
+.side-links{display:grid;gap:4px}
+.side-links a{padding:10px 9px;border-radius:5px;color:#f5effb;font-size:11px;display:flex;align-items:center;gap:10px}
+.side-links a:hover,.side-links a.active{background:#ffffff24;color:#fff}
+.side-links a span{font-size:15px;width:18px;text-align:center}
+.side-offer{margin-top:auto;background:#ffffff14;border:1px solid #ffffff20;padding:16px 12px;border-radius:7px}
+.side-offer small{font-size:8px;letter-spacing:2px;color:#d7c5ef}
+.side-offer h3{font:600 22px 'Playfair Display';margin:8px 0 4px}
+.side-offer p{font-size:9px;color:#e6dcef;margin:0 0 10px}
+.side-offer a{display:inline-block;background:#fff;color:var(--purple);font-size:9px;padding:8px 12px;border-radius:3px}
+.storefront-shell{min-width:0}
+.topbar{height:27px;padding:0 3%;font-size:9px;background:#35105f}
+.header{position:relative;box-shadow:none}
+.mainhead{height:58px;padding:0 3%;grid-template-columns:160px minmax(150px,1fr) 150px;gap:15px}
+.brand{gap:7px}.monogram{font-size:29px}.brandname{font-size:17px}.tagline{font-size:7px}
+.search{height:33px;border-radius:20px;background:#faf8fd}
+.search button{background:#eee8fa;color:var(--purple);width:38px}
+.actions{gap:16px}.action{min-width:27px;font-size:8px}.action b{font-size:18px}
+.navrow{height:36px;padding:0 3%;gap:23px;font-size:9px;background:#fff}
+.allcats{display:none}
+main#home{padding-bottom:10px}
+.hero-wrap{width:94%;margin:14px auto 0;display:block;position:relative}
+.hero{min-height:270px;padding:4.5%;color:var(--ink);background:linear-gradient(90deg,#f4effc 0%,#f4effc 43%,rgba(244,239,252,.05) 76%),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1500&q=85') center 34%/cover}
+.hero-copy{max-width:440px}.eyebrow{font-size:8px;color:var(--purple);letter-spacing:2.5px}
+.hero h1{font:500 clamp(35px,4.2vw,56px)/1.02 'Playfair Display';margin:12px 0 9px;color:#21182a}
+.hero h1 em{color:var(--purple2);font-weight:500}
+.hero p{font-size:10px;line-height:1.7;color:#62576b;max-width:260px}
+.btn{font-size:9px;padding:10px 17px;border-radius:3px;letter-spacing:.6px}
+.btn.white{background:var(--purple);color:#fff;border-color:var(--purple)}
+.hero-side{display:none}
+.benefits{width:94%;margin:0 auto 17px;border:0;background:#f4f0fa;grid-template-columns:repeat(5,1fr)}
+.benefit{padding:10px 5px;gap:7px;border-color:#e6ddec}.benefit .ico{font-size:17px}.benefit strong{font-size:9px}.benefit small{font-size:8px}
+.section{width:94%;margin:27px auto}
+.sectionhead{margin-bottom:12px}.sectionhead h2{font:600 22px 'Playfair Display';color:#281b34}
+.sectionhead p{font-size:9px}
+.categories{grid-template-columns:repeat(6,1fr);gap:8px}
+.cat{height:118px;border-radius:4px}.cat span{font-size:13px}
+.promo-strip{width:94%;margin:22px auto;gap:8px}
+.promo{min-height:110px;padding:15px 3%;border-radius:4px}.promo h2{font-size:21px}.promo p{font-size:9px}.promo .btn{font-size:8px;padding:8px 10px}
+.products{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.product{background:#fff;border:1px solid #eee8f1;border-radius:5px;padding:6px;box-shadow:0 3px 12px #31144a08}
+.product-image{aspect-ratio:4/4.7;border-radius:3px}
+.product .heart{top:11px;right:11px}
+.product .tag{font-size:8px;margin:7px 3px 0}
+.product h3{font-size:10px;margin:4px 3px}
+.product .price{font-size:11px;margin:0 3px 5px}
+.status{font-size:9px}
+.service{width:94%;margin:25px auto;padding:25px 4%;border-radius:4px}
+.service h2{font-size:24px}
+.footer{padding:28px 3% 20px;grid-template-columns:1.4fr 1fr 1fr 1fr}
+.product-detail{width:94%;margin:24px auto 40px}
+.detail-info h1{color:#281b34}
+@media(max-width:900px){
+ .storefront-layout{grid-template-columns:155px minmax(0,1fr)}
+ .sidebar{padding:16px 9px}.side-links a{font-size:10px;padding:9px 6px}
+ .mainhead{grid-template-columns:130px minmax(120px,1fr) 120px}
+ .navrow{gap:13px}
+ .hero{min-height:245px}
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .storefront-layout{display:block}
+ .sidebar{position:relative;top:auto;height:auto;min-height:0;padding:9px 12px;display:block}
+ .side-brand{padding:0 0 7px;margin:0;border:0;text-align:left;display:flex;align-items:center;gap:8px}
+ .side-brand .monogram{font-size:24px}.side-brand strong{font-size:13px}.side-brand small{font-size:6px}
+ .side-label{display:none}
+ .side-links{display:flex;overflow-x:auto;gap:5px;padding-top:7px}
+ .side-links a{white-space:nowrap;padding:7px 9px;font-size:9px;background:#ffffff12}
+ .side-links a span{font-size:12px;width:auto}
+ .side-offer{display:none}
+ .topbar{height:23px;font-size:7px;padding:0 3%}
+ .topbar .left span:nth-child(2),.topbar .left span:nth-child(3),.topbar .right{display:none}
+ .mainhead{height:54px;padding:0 3%;grid-template-columns:1fr auto;gap:8px}
+ .brand{gap:6px}.monogram{font-size:27px}.brandname{font-size:15px}.tagline{font-size:6px}
+ .search{display:flex;grid-column:auto;grid-row:auto;height:30px;width:100%;max-width:130px}
+ .search input{font-size:9px;padding:0 8px}.search button{width:27px;font-size:14px}
+ .actions{gap:7px}.action{min-width:23px;font-size:7px}.action b{font-size:16px}
+ .navrow{height:32px;gap:16px;padding:0 3%;font-size:8px}
+ .hero-wrap{width:100%;margin:0}
+ .hero{min-height:250px;padding:7%;background-position:62% center;background-image:linear-gradient(90deg,rgba(244,239,252,.98) 0%,rgba(244,239,252,.90) 42%,rgba(244,239,252,.05) 100%),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1000&q=80')}
+ .hero h1{font-size:37px}.hero p{font-size:9px;max-width:190px}
+ .benefits{width:100%;grid-template-columns:repeat(3,1fr);margin:0}
+ .benefit{padding:9px 2px;gap:4px}.benefit:nth-child(4),.benefit:nth-child(5){display:none}
+ .benefit .ico{font-size:15px}.benefit strong{font-size:8px}.benefit small{font-size:7px}
+ .section{width:94%;margin:24px auto}
+ .sectionhead h2{font-size:21px}
+ .categories{grid-template-columns:repeat(3,1fr);gap:7px}.cat{height:105px}.cat span{font-size:12px}
+ .promo-strip{width:94%;grid-template-columns:1fr 1fr;gap:7px;margin:18px auto}
+ .promo{min-height:104px;padding:12px 9px;display:block}.promo h2{font-size:17px}.promo p{font-size:8px}.promo .btn{font-size:7px;padding:7px 8px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product{padding:5px}.product h3{font-size:10px}.product .price{font-size:10px}
+ .service{width:94%;padding:22px 5%;display:block}.service h2{font-size:22px}
+ .footer{grid-template-columns:1fr 1fr;padding:25px 5% 18px;gap:16px}
+ .footer>div:first-child{grid-column:1/-1}
+ .mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;height:52px;background:#fff;border-top:1px solid var(--line);z-index:40;justify-content:space-around;align-items:center}
+ .mobilebar a{font-size:8px;text-align:center;color:var(--purple)}.mobilebar b{display:block;font-size:17px;font-weight:400}
+ .copyright{margin-bottom:52px}
+ .product-detail{width:94%;grid-template-columns:1fr;gap:12px;margin:18px auto 55px}
+}
+
+
+/* Reference-match refinement: cleaner storefront hierarchy on mobile */
+@media(max-width:620px){
+  .sidebar{padding:0;background:var(--purple);border-radius:0}
+  .side-brand{display:none}
+  .side-links{display:flex;overflow-x:auto;gap:6px;padding:8px 12px 10px;scrollbar-width:none}
+  .side-links::-webkit-scrollbar{display:none}
+  .side-links a{flex:0 0 auto;white-space:nowrap;padding:8px 11px;font-size:9px;background:#ffffff16;border:1px solid #ffffff12}
+  .side-links a.active{background:#ffffff30}
+  .topbar{display:none}
+  .header{position:relative}
+  .mainhead{height:62px;padding:0 12px;display:grid;grid-template-columns:minmax(105px,1fr) minmax(100px,1.1fr) auto;gap:8px}
+  .brand{min-width:0;gap:5px}
+  .monogram{font-size:26px}
+  .brandname{font-size:14px;letter-spacing:.3px}
+  .tagline{font-size:5.5px;letter-spacing:.6px}
+  .search{display:flex;grid-column:auto;grid-row:auto;min-width:0;max-width:none;width:100%;height:31px}
+  .search input{font-size:9px;padding:0 7px}
+  .search button{width:27px}
+  .actions{gap:5px}
+  .action{min-width:20px;font-size:0}
+  .action b{font-size:17px}
+  .navrow{height:35px;display:flex;overflow-x:auto;white-space:nowrap;gap:18px;padding:0 12px;font-size:8px;scrollbar-width:none}
+  .navrow::-webkit-scrollbar{display:none}
+  .hero-wrap{width:100%;margin:0}
+  .hero{min-height:285px;padding:7%;background-position:62% center}
+  .hero h1{font-size:38px;max-width:280px}
+  .hero p{font-size:10px;max-width:210px}
+  .benefits{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .benefit{justify-content:center}
+  .section{width:92%;margin:28px auto}
+  .sectionhead h2{font-size:24px}
+  .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .cat{height:118px}
+  .cat img{display:block}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .product{padding:6px}
+  .product h3{font-size:11px}
+  .product .price{font-size:11px}
+  .mobilebar{height:54px}
+  .copyright{margin-bottom:55px}
+}
+
+
+.shop-overlay{display:none;position:fixed;inset:0;background:#160d17a8;z-index:100;justify-content:flex-end}
+.shop-overlay.open{display:flex}.shop-panel{background:#fff;width:min(440px,100%);height:100%;overflow:auto;padding:22px;box-shadow:-10px 0 35px #0002}.panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.panel-head h2{font:600 25px 'Playfair Display';margin:0;color:var(--purple)}.panel-head button{border:0;background:none;font-size:30px;cursor:pointer}.cart-line{display:grid;grid-template-columns:76px 1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}.cart-line img{width:76px;height:90px;object-fit:cover}.cart-line h3{font-size:13px;margin:0 0 5px}.cart-line p{font-size:11px;color:var(--muted);margin:3px 0}.cart-line button{border:0;background:none;color:var(--purple);cursor:pointer;font-size:11px}.panel-total{display:flex;justify-content:space-between;font-weight:700;margin:20px 0}.panel-action{width:100%;cursor:pointer}.wish-empty,.cart-empty{padding:35px 5px;text-align:center;color:var(--muted);font-size:13px}.product .heart.saved{color:#fff;background:var(--purple)}.product.hidden-by-filter{display:none}
+
+</style>
+</head>
+<body>
+<div class="storefront-layout">
+ <aside class="sidebar">
+  <a class="side-brand" href="#home"><span class="monogram">MR</span><span><strong>MR.NOVAA</strong><small>MEN'S FASHION</small></span></a>
+  <div class="side-label">DISCOVER</div>
+  <nav class="side-links">
+   <a class="active" href="#new"><span>✦</span> New Arrivals</a>
+   <a href="#categories"><span>♙</span> Men</a>
+   <a href="#categories"><span>◇</span> Shirts</a>
+   <a href="#categories"><span>▤</span> Trousers</a>
+   <a href="#categories"><span>♧</span> Kurtas</a>
+   <a href="#categories"><span>♢</span> Suits & Blazers</a>
+   <a href="#categories"><span>◈</span> Accessories</a>
+   <a href="#offers"><span>％</span> Sale</a>
+   <a href="#custom"><span>✂</span> Custom Stitching</a>
+  </nav>
+  <div class="side-offer"><small>NEW SEASON</small><h3>Fresh<br>Looks</h3><p>Discover the latest men's collection.</p><a href="#new">SHOP NOW →</a></div>
+ </aside>
+ <div class="storefront-shell">
+  <div class="topbar"><div class="left"><span>✦ WELCOME TO MR.NOVAA</span><span>PREMIUM MEN'S FASHION</span><span>MADE FOR YOUR STYLE</span></div><div class="right"><a href="#track">Track Order</a><a href="#help">Help</a><span>INR⌄</span></div></div>
+  <header class="header">
+   <div class="mainhead">
+    <a class="brand" href="#home"><span class="monogram">MR</span><span><span class="brandname">MR.NOVAA</span><span class="tagline">Discover More Shop Better</span></span></a>
+    <form class="search" id="searchForm"><input id="searchInput" placeholder="Search products..." aria-label="Search products"><button aria-label="Search">⌕</button></form>
+    <div class="actions"><a class="action" href="#account"><b>♙</b>Account</a><a class="action" href="#wishlist"><b>♡</b>Wishlist</a><a class="action" href="https://mrnovaa.in/cart"><b>♧</b>Cart</a></div>
+   </div>
+   <nav class="navrow"><a href="#home">HOME</a><a href="#new">SHOP</a><a href="#categories">COLLECTIONS</a><a href="#custom">CUSTOM FIT</a><a href="#offers">OFFERS</a><a href="#help">ABOUT US</a></nav>
+  </header>
+  <main id="home">
+   <div class="hero-wrap">
+    <section class="hero"><div class="hero-copy"><div class="eyebrow">THE NEW MEN'S COLLECTION</div><h1>Elevate Your<br><em>Everyday Style</em></h1><p>Timeless menswear crafted for comfort, confidence and a perfect fit.</p><a class="btn white" href="#new">SHOP NOW &nbsp; →</a></div></section>
+   </div>
+   <div class="benefits">
+    <div class="benefit"><span class="ico">♧</span><span><strong>Free Shipping</strong><small>On eligible orders</small></span></div>
+    <div class="benefit"><span class="ico">◇</span><span><strong>Easy Returns</strong><small>Simple return support</small></span></div>
+    <div class="benefit"><span class="ico">♢</span><span><strong>Secure Payment</strong><small>Safe checkout</small></span></div>
+    <div class="benefit"><span class="ico">✂</span><span><strong>Custom Stitching</strong><small>Made for you</small></span></div>
+    <div class="benefit"><span class="ico">◉</span><span><strong>Perfect Fit</strong><small>Alteration service</small></span></div>
+   </div>
+   <section class="section" id="categories"><div class="sectionhead"><h2>Shop by Category</h2><p>Find your signature style</p></div>
+    <div class="categories">
+     <a class="cat" href="#new"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80" alt="Shirts"><span>Shirts</span></a>
+     <a class="cat" href="#new"><img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=600&q=80" alt="Trousers"><span>Trousers</span></a>
+     <a class="cat" href="#new"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80" alt="Kurtas"><span>Kurtas</span></a>
+     <a class="cat" href="#new"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80" alt="Suits"><span>Suits</span></a>
+     <a class="cat" href="#new"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="T-shirts"><span>T-Shirts</span></a>
+     <a class="cat" href="#new"><img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80" alt="Accessories"><span>Accessories</span></a>
+    </div>
+   </section>
+   <div class="promo-strip" id="offers">
+    <div class="promo"><div><h2>New Arrivals</h2><p>Fresh styles for the new season</p><a class="btn" href="#new">SHOP NOW →</a></div></div>
+    <div class="promo"><div><h2>Made to Measure</h2><p>Personalised fit, made for you</p><a class="btn" href="#custom">EXPLORE →</a></div></div>
+   </div>
+   <section class="section" id="new"><div class="sectionhead"><h2>Trending Now</h2><a class="textlink" href="https://mrnovaa.in/collections/all">View All →</a></div>
+    <div class="products" id="shopify-products">
+     <article class="product"><img class="product-image" src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80" alt="Sample shirt"><div class="tag">Preview item</div><h3>Shopify connection pending</h3><div class="price">Live products will load here</div></article>
+     <article class="product"><img class="product-image" src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80" alt="Sample trousers"><div class="tag">Preview item</div><h3>Classic Fit Trousers</h3><div class="price">Connect Shopify to load price</div></article>
+     <article class="product"><img class="product-image" src="https://images.unsplash.com/photo-1620012253295-c15a3e7a1f0a?auto=format&fit=crop&w=700&q=80" alt="Sample kurta"><div class="tag">Preview item</div><h3>Classic Cotton Kurta</h3><div class="price">Connect Shopify to load price</div></article>
+     <article class="product"><img class="product-image" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Sample t shirt"><div class="tag">Preview item</div><h3>Premium Polo T-Shirt</h3><div class="price">Connect Shopify to load price</div></article>
+     <article class="product"><img class="product-image" src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=700&q=80" alt="Sample blazer"><div class="tag">Preview item</div><h3>Tailored Blazer</h3><div class="price">Connect Shopify to load price</div></article>
+    </div><p class="status" id="shopify-status">Design preview — add the public Storefront API token to load your live Shopify products.</p>
+   </section>
+   <section class="service" id="custom"><div><h2>Your Style. Your Fit.</h2><p>Custom stitching and alteration services, made around you.</p></div><div><a class="btn white" href="https://mrnovaa.in/pages/custom-stitching">Custom Stitching</a> <a class="btn white" id="alteration" href="https://mrnovaa.in/pages/alteration">Book Alteration</a></div></section>
+  </main>
+  <section class="product-detail" id="product-detail" aria-live="polite">
+   <div><img class="detail-image" id="detail-image" src="" alt=""></div>
+   <div class="detail-info"><button class="detail-back" id="detail-back">← Back to shopping</button><div class="detail-kicker">MR.NOVAA MEN'S COLLECTION</div><h1 id="detail-title">Product</h1><div class="detail-price" id="detail-price"></div><p class="detail-desc" id="detail-description"></p><div class="detail-options"><label for="detail-variant">Select option / size</label><select id="detail-variant"></select></div><div class="detail-buy"><input id="detail-quantity" type="number" min="1" value="1" aria-label="Quantity"><button class="btn" id="detail-add-cart">Continue to product checkout</button></div><p class="detail-message" id="detail-message">Choose your size and quantity. Checkout will be connected in the next step.</p></div>
+  </section>
+  <div class="shop-overlay" id="shop-overlay" aria-hidden="true"><section class="shop-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title"><div class="panel-head"><h2 id="panel-title">Your Cart</h2><button id="panel-close" aria-label="Close">×</button></div><div id="panel-content"></div></section></div>
+  <footer class="footer" id="help">
+   <div><a class="brand" href="#home"><span class="monogram">MR</span><span><span class="brandname">MR.NOVAA</span><span class="tagline">Discover More Shop Better</span></span></a><p>Men's fashion, refined for everyday confidence. Discover more, shop better.</p></div>
+   <div><h4>Shop</h4><a href="#categories">Shirts & Trousers</a><br><a href="#categories">Kurtas & Suits</a><br><a href="#new">New Arrivals</a><br><a href="#offers">Offers</a></div>
+   <div><h4>Services</h4><a href="#custom">Custom Stitching</a><br><a href="#alteration">Alteration Booking</a><br><a href="#track">Track Order</a></div>
+   <div><h4>Customer Care</h4><a href="https://mrnovaa.in/pages/contact">Contact Us</a><br><a href="https://mrnovaa.in/policies/refund-policy">Returns & Refunds</a><br><a href="https://mrnovaa.in/policies/shipping-policy">Shipping Policy</a></div>
+   <div class="copyright">© 2026 MR.NOVAA. All rights reserved. <span id="track"></span></div>
+  </footer>
+ </div>
+</div>
+<nav class="mobilebar"><a href="#home"><b>⌂</b>Home</a><a href="#categories"><b>▦</b>Categories</a><a href="#new"><b>♧</b>Shop</a><a href="https://mrnovaa.in/cart"><b>🛍</b>Cart</a><a href="#help"><b>☰</b>Menu</a></nav>
+<script src="./config.js"></script>
+<script>
+(() => {
+ const cfg=window.MRNOVAA_SHOPIFY||{};
+ const grid=document.getElementById('shopify-products'),status=document.getElementById('shopify-status');
+ const main=document.querySelector('main'),detail=document.getElementById('product-detail'),footer=document.querySelector('.footer');
+ const overlay=document.getElementById('shop-overlay'),panelTitle=document.getElementById('panel-title'),panelContent=document.getElementById('panel-content');
+ const domain=(cfg.storeDomain||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
+ const endpoint=domain?'https://'+domain+'/api/2025-10/graphql.json':'';
+ const state={products:[],filtered:[],productCache:{},cartId:localStorage.getItem('mrnovaa_cart_id')||'',cart:null,filter:'',search:''};
+ const wishlistKey='mrnovaa_wishlist_v1';
+ const wishlist=new Set(JSON.parse(localStorage.getItem(wishlistKey)||'[]'));
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:v?.currencyCode||'INR',maximumFractionDigits:0}).format(Number(v?.amount||0));
+ async function shopify(query,variables={}){
+  if(!endpoint||!cfg.publicStorefrontToken)throw new Error('Shopify connection is not configured.');
+  const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','X-Shopify-Storefront-Access-Token':cfg.publicStorefrontToken},body:JSON.stringify({query,variables})});
+  if(!r.ok)throw new Error('Shopify API returned HTTP '+r.status);
+  const j=await r.json();if(j.errors?.length)throw new Error(j.errors.map(x=>x.message).join('; '));return j.data;
+ }
+ function showDetail(){main.style.display='none';detail.classList.add('active');footer.style.display='none';window.scrollTo(0,0)}
+ function showListing(){detail.classList.remove('active');main.style.display='block';footer.style.display='grid';history.pushState({},'',location.pathname+location.search);window.scrollTo(0,0)}
+ function openPanel(title,html){panelTitle.textContent=title;panelContent.innerHTML=html;overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+ function closePanel(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ document.getElementById('panel-close').addEventListener('click',closePanel);overlay.addEventListener('click',e=>{if(e.target===overlay)closePanel()});
+ function saveWishlist(){localStorage.setItem(wishlistKey,JSON.stringify([...wishlist]));document.querySelectorAll('.product[data-handle]').forEach(card=>{const b=card.querySelector('.heart');if(b){const on=wishlist.has(card.dataset.handle);b.classList.toggle('saved',on);b.textContent=on?'♥':'♡'}})}
+ function renderProducts(){
+  const list=state.products.filter(p=>{const text=(p.title+' '+(p.productType||'')+' '+(p.tags||[]).join(' ')).toLowerCase();return (!state.filter||text.includes(state.filter))&&(!state.search||text.includes(state.search))});
+  state.filtered=list;
+  if(!list.length){grid.innerHTML='<p class="status">No products match this selection.</p>';return}
+  grid.innerHTML=list.map(p=>{const img=p.featuredImage?.url||'https://placehold.co/700x875?text=MR.NOVAA';const price=p.priceRange?.minVariantPrice;return `<article class="product" data-handle="${esc(p.handle)}"><button class="heart ${wishlist.has(p.handle)?'saved':''}" data-wish="${esc(p.handle)}" aria-label="Add to wishlist">${wishlist.has(p.handle)?'♥':'♡'}</button><a href="#product/${encodeURIComponent(p.handle)}" class="product-open"><img class="product-image" src="${esc(img)}" alt="${esc(p.featuredImage?.altText||p.title)}" loading="lazy"><div class="tag">${p.availableForSale?'Available':'Sold out'}</div><h3>${esc(p.title)}</h3><div class="price">${money(price)}</div></a></article>`}).join('');
+ }
+ function applyFilter(term){state.filter=term.toLowerCase().trim();renderProducts();document.getElementById('new').scrollIntoView({behavior:'smooth'});}
+ document.addEventListener('click',e=>{
+  const wish=e.target.closest('[data-wish]');if(wish){e.preventDefault();e.stopPropagation();const h=wish.dataset.wish;wishlist.has(h)?wishlist.delete(h):wishlist.add(h);saveWishlist();return}
+  const productLink=e.target.closest('.product-open');if(productLink){e.preventDefault();const h=productLink.closest('.product').dataset.handle;openProduct(h);return}
+  const cat=e.target.closest('.side-links a,.categories a');if(cat){const t=(cat.textContent||'').replace(/[✦♙◇▤♧♢◈％✂]/g,'').trim().toLowerCase();if(['shirts','trousers','kurtas','suits & blazers','accessories','men'].includes(t)){e.preventDefault();applyFilter(t==='suits & blazers'?'suit':t==='men'?'':t);return}}
+  const wishLink=e.target.closest('a[href="#wishlist"]');if(wishLink){e.preventDefault();openWishlist();return}
+  const cartLink=e.target.closest('a[href*="/cart"],.mobilebar a:nth-child(4)');if(cartLink){e.preventDefault();openCart();return}
+ });
+ function openWishlist(){const items=state.products.filter(p=>wishlist.has(p.handle));if(!items.length){openPanel('Wishlist','<div class="wish-empty">Your wishlist is empty. Tap the heart on a product to save it.</div>');return}openPanel('Wishlist',items.map(p=>`<div class="cart-line"><img src="${esc(p.featuredImage?.url||'')}" alt=""><div><h3>${esc(p.title)}</h3><p>${money(p.priceRange?.minVariantPrice)}</p><button data-open-wish="${esc(p.handle)}">View product</button></div><button data-remove-wish="${esc(p.handle)}">Remove</button></div>`).join(''));}
+ async function openProduct(handle,push=true){
+  if(!handle)return;showDetail();document.getElementById('detail-title').textContent='Loading product…';document.getElementById('detail-message').textContent='Fetching product details from Shopify…';if(push)history.pushState({product:handle},'','#product/'+encodeURIComponent(handle));
+  try{let p=state.productCache[handle];if(!p){const q=`query ProductDetail($handle:String!){product(handle:$handle){id title handle description productType featuredImage{url altText} images(first:8){nodes{url altText}} priceRange{minVariantPrice{amount currencyCode}} variants(first:50){nodes{id title availableForSale price{amount currencyCode} selectedOptions{name value}}}}}`;p=(await shopify(q,{handle})).product;if(!p)throw new Error('Product not found.');state.productCache[handle]=p}
+   document.getElementById('detail-title').textContent=p.title;document.getElementById('detail-price').textContent=money(p.priceRange.minVariantPrice);document.getElementById('detail-description').textContent=p.description||'Product details will be updated soon.';const img=document.getElementById('detail-image');img.src=p.featuredImage?.url||p.images?.nodes?.[0]?.url||'https://placehold.co/700x875?text=MR.NOVAA';img.alt=p.title;
+   const select=document.getElementById('detail-variant');select.innerHTML=p.variants.nodes.map(v=>`<option value="${esc(v.id)}" ${!v.availableForSale?'disabled':''}>${esc(v.title)}${v.availableForSale?'':' — Sold out'} · ${money(v.price)}</option>`).join('');
+   document.getElementById('detail-add-cart').onclick=async()=>{const variantId=select.value;const quantity=Math.max(1,Math.min(20,Number(document.getElementById('detail-quantity').value)||1));const v=p.variants.nodes.find(x=>x.id===variantId);if(!v||!v.availableForSale){document.getElementById('detail-message').textContent='Please select an available size/variant.';return}try{document.getElementById('detail-message').textContent='Adding to cart…';await addToCart(variantId,quantity);document.getElementById('detail-message').textContent='Added to cart.';openCart()}catch(err){document.getElementById('detail-message').textContent=err.message}};
+   document.getElementById('detail-message').textContent='Select your size and quantity, then add to cart.';
+  }catch(err){document.getElementById('detail-title').textContent='Product details unavailable';document.getElementById('detail-message').textContent=err.message+' Check Storefront API configuration and Headless product publication.'}
+ }
+ async function addToCart(merchandiseId,quantity){
+  let data;if(!state.cartId){data=await shopify(`mutation CreateCart($lines:[CartLineInput!]!){cartCreate(input:{lines:$lines}){cart{id checkoutUrl totalQuantity lines(first:50){nodes{id quantity merchandise{... on ProductVariant{id title product{title featuredImage{url}} price{amount currencyCode}}}}}} userErrors{message}}}`,{lines:[{merchandiseId,quantity}]});const result=data.cartCreate;if(result.userErrors?.length)throw new Error(result.userErrors.map(x=>x.message).join('; '));state.cart=result.cart;state.cartId=result.cart.id;localStorage.setItem('mrnovaa_cart_id',state.cartId);return state.cart}
+  data=await shopify(`mutation AddCartLines($cartId:ID!,$lines:[CartLineInput!]!){cartLinesAdd(cartId:$cartId,lines:$lines){cart{id checkoutUrl totalQuantity lines(first:50){nodes{id quantity merchandise{... on ProductVariant{id title product{title featuredImage{url}} price{amount currencyCode}}}}}} userErrors{message}}}`,{cartId:state.cartId,lines:[{merchandiseId,quantity}]});const result=data.cartLinesAdd;if(result.userErrors?.length)throw new Error(result.userErrors.map(x=>x.message).join('; '));state.cart=result.cart;return state.cart;
+ }
+ async function fetchCart(){if(!state.cartId)return null;const data=await shopify(`query GetCart($id:ID!){cart(id:$id){id checkoutUrl totalQuantity cost{totalAmount{amount currencyCode}} lines(first:50){nodes{id quantity merchandise{... on ProductVariant{id title product{title featuredImage{url}} price{amount currencyCode}}}}}}}`,{id:state.cartId});state.cart=data.cart;if(!state.cart){state.cartId='';localStorage.removeItem('mrnovaa_cart_id')}return state.cart}
+ async function openCart(){try{const cart=await fetchCart();if(!cart||!cart.lines.nodes.length){openPanel('Your Cart','<div class="cart-empty">Your cart is empty.<br><br><a href="#new" class="btn" id="continue-shopping">Continue Shopping</a></div>');return}const lines=cart.lines.nodes.map(l=>`<div class="cart-line"><img src="${esc(l.merchandise.product.featuredImage?.url||'')}" alt=""><div><h3>${esc(l.merchandise.product.title)}</h3><p>${esc(l.merchandise.title)} · Qty ${l.quantity}</p><p>${money(l.merchandise.price)}</p><button data-remove-line="${esc(l.id)}">Remove</button></div></div>`).join('');openPanel('Your Cart',lines+`<div class="panel-total"><span>Subtotal</span><span>${money(cart.cost.totalAmount)}</span></div><button class="btn panel-action" id="checkout-now">Proceed to Checkout</button><p class="detail-message">Shipping, taxes and available payment methods are confirmed at Shopify checkout.</p>`);document.getElementById('checkout-now').onclick=()=>{location.href=cart.checkoutUrl}}catch(err){openPanel('Your Cart',`<div class="cart-empty">${esc(err.message)}</div>`)}}
+ document.addEventListener('click',async e=>{const rm=e.target.closest('[data-remove-wish]');if(rm){wishlist.delete(rm.dataset.removeWish);saveWishlist();openWishlist();return}const vw=e.target.closest('[data-open-wish]');if(vw){closePanel();openProduct(vw.dataset.openWish);return}const cont=e.target.closest('#continue-shopping');if(cont){closePanel();document.getElementById('new').scrollIntoView({behavior:'smooth'});return}const rmline=e.target.closest('[data-remove-line]');if(rmline){try{const data=await shopify(`mutation RemoveCartLines($cartId:ID!,$lineIds:[ID!]!){cartLinesRemove(cartId:$cartId,lineIds:$lineIds){cart{id checkoutUrl totalQuantity cost{totalAmount{amount currencyCode}} lines(first:50){nodes{id quantity merchandise{... on ProductVariant{id title product{title featuredImage{url}} price{amount currencyCode}}}}}} userErrors{message}}}`,{cartId:state.cartId,lineIds:[rmline.dataset.removeLine]});const r=data.cartLinesRemove;if(r.userErrors?.length)throw new Error(r.userErrors[0].message);state.cart=r.cart;if(!r.cart.lines.nodes.length){state.cartId='';localStorage.removeItem('mrnovaa_cart_id')}openCart()}catch(err){openPanel('Cart error',`<p>${esc(err.message)}</p>`)}}});
+ const form=document.getElementById('searchForm');form.addEventListener('submit',e=>{e.preventDefault();state.search=document.getElementById('searchInput').value.trim().toLowerCase();state.filter='';renderProducts();document.getElementById('new').scrollIntoView({behavior:'smooth'})});
+ document.getElementById('detail-back').addEventListener('click',showListing);window.addEventListener('popstate',()=>{const m=location.hash.match(/^#product\/(.+)$/);if(m)openProduct(decodeURIComponent(m[1]),false);else showListing()});
+ if(!cfg.storeDomain||!cfg.publicStorefrontToken){status.textContent='Design preview — enter the Shopify store domain and PUBLIC Storefront API token in config.js to activate products, cart and checkout.';return}
+ const query=`query MensFashionProducts { products(first:100, sortKey:BEST_SELLING) { nodes { id title handle description productType tags featuredImage { url altText } priceRange { minVariantPrice { amount currencyCode } } availableForSale variants(first:1){nodes{id title availableForSale}} } } }`;
+ shopify(query).then(data=>{state.products=data.products?.nodes||[];if(!state.products.length){status.textContent='Connected, but no products are available to this Headless storefront. Check product publication.';return}renderProducts();status.textContent='Shopify connected. Search, categories, wishlist, cart and checkout are active.';const m=location.hash.match(/^#product\/(.+)$/);if(m)openProduct(decodeURIComponent(m[1]),false)}).catch(err=>{status.textContent='Shopify connection error: '+err.message;console.error(err)});
+})();</script>
+</body></html>
