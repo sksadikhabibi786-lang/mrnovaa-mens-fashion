@@ -1,43 +1,31 @@
-MR.NOVAA MEN'S FASHION — storefront preview
+MR.NOVAA MEN'S FASHION — PREVIEW
 
-This version follows the user's supplied luxury fashion storefront reference, adapted for MR.NOVAA men's fashion:
-- Deep-purple left category sidebar (collapses to a horizontal category strip on mobile)
-- Slim announcement bar and clean fashion-store header
-- Search, account, wishlist and cart links
-- Editorial lavender hero banner with serif headline
-- Shipping/returns/payment/service highlights
-- Six men's category tiles
-- New Arrivals and Made-to-Measure promotional panels
-- Compact product cards and responsive mobile layout
-- Custom stitching and alteration section
-- Footer and mobile bottom navigation
+Independent men's fashion storefront preview for MR.NOVAA.
 
-Shopify integration:
-- Reads product titles, featured images, prices and availability through the Storefront API.
-- Uses PUBLIC access token only.
-- Product cards open an in-page product detail view with image, title, description, price and variant selector.
-- Cart creation and checkout handoff are NOT implemented yet.
-- Products must be published/available to the Headless sales channel to appear.
+## Current preview status
 
-To configure:
-1. Find your canonical *.myshopify.com domain in Shopify Admin > Settings > Domains.
-2. Copy the PUBLIC access token from the Headless storefront's Storefront API credentials.
-3. Add those two values to config.js.
-4. Do not put the Private access token in config.js or share it.
-5. Host this frontend separately (for example, on a separate hosting project/subdomain). Do not publish it over the existing MR.NOVAA website.
+- Responsive storefront layout with desktop and mobile navigation.
+- Demo catalog with category filtering, sorting, product details, wishlist and a browser-local demo cart.
+- Product descriptions, prices and images are sample preview content.
+- The size guide is general fit guidance only; verified garment measurements have not been supplied.
+- Account sign-in, live inventory, Shopify cart, checkout, payments, order tracking and customer order history are not active in this preview.
+- No orders or payments are created by the demo cart.
 
-This package does not edit the live Shopify theme, products, inventory, DNS, or store settings.
+## Shopify integration — not yet activated
 
+The project has a browser-side configuration file for the Shopify Storefront API. The current page is deliberately in demo mode. Before enabling Shopify, the storefront scripts must be consolidated and tested against the Headless sales channel. Do not treat the current preview cart or sample products as live Shopify functionality.
 
-JavaScript functionality update (v4):
-- Shopify product loading up to 100 products
-- Product detail view with variant selection
-- Product search and category filtering (matches product title/type/tags)
-- Wishlist saved in this browser using localStorage
-- Shopify cart create/add/remove and checkout redirect
-- Cart ID saved in this browser using localStorage
+Use only a **public Storefront API token** in browser code. Never place a Shopify Admin API token, private Storefront token, password, or other secret in this repository.
 
-Important: config.js still has blank storeDomain and publicStorefrontToken.
-Until those are filled with the canonical myshopify.com domain and PUBLIC Storefront API token,
-Shopify products, live cart and checkout cannot be tested. Never put a private token in config.js.
-Use a deployed HTTPS host for real Shopify API testing; opening the HTML as content:// may be blocked.
+## Deployment safety
+
+This project is deployed separately through the `demo-preview` GitHub branch. Do not merge or publish it over the existing MR.NOVAA live Shopify theme or primary website without the owner's explicit approval.
+
+## Before launch
+
+1. Replace sample product data with verified Shopify product records.
+2. Confirm product publication to the `MR.NOVAA MEN'S FASHION` Headless sales channel.
+3. Consolidate duplicate demo/Shopify event handlers into one application flow.
+4. Verify variant selection, inventory state, cart mutations and checkout handoff.
+5. Add approved product-wise size charts, policies, support contacts and delivery information.
+6. Test desktop and mobile layouts, keyboard access, error states and checkout on the separate preview host.
