@@ -402,6 +402,8 @@ main#home{padding-bottom:10px}
  if(!grid||!main||!detail)return;
  let filter='';
  let wishlist=JSON.parse(localStorage.getItem('mrnovaa_demo_wishlist')||'[]');
+ let cart=JSON.parse(localStorage.getItem('mrnovaa_demo_cart')||'[]');
+ function saveCart(){localStorage.setItem('mrnovaa_demo_cart',JSON.stringify(cart));const count=cart.reduce((n,x)=>n+x.qty,0);document.querySelectorAll('a[href="#demo-cart"]').forEach(a=>{const b=a.querySelector('b');if(b)b.textContent=count?'♧ '+count:'♧'});}
  const money=n=>'₹'+Number(n).toLocaleString('en-IN');
  function render(){
   const list=products.filter(p=>!filter||p.type.toLowerCase().includes(filter)||p.title.toLowerCase().includes(filter));
@@ -418,22 +420,27 @@ main#home{padding-bottom:10px}
   const im=document.getElementById('detail-image');im.onerror=()=>{im.onerror=null;im.src='https://placehold.co/900x1100/f2edf2/60195f?text=MR.NOVAA';};im.src=p.image;im.alt=p.title;
   document.getElementById('detail-variant').innerHTML=p.sizes.map(x=>'<option>'+x+'</option>').join('');
   document.getElementById('detail-message').textContent='Demo preview only. Cart and checkout are not connected.';
-  document.getElementById('detail-add-cart').textContent='Demo only — checkout disabled';
-  document.getElementById('detail-add-cart').onclick=()=>{document.getElementById('detail-message').textContent='This is a demo product. Real ordering will be enabled after Shopify products are connected.'};
+  document.getElementById('detail-add-cart').textContent='Add to Cart';
+  document.getElementById('detail-add-cart').onclick=()=>{const qty=Math.max(1,Math.min(10,Number(document.getElementById('detail-quantity').value)||1));const size=document.getElementById('detail-variant').value;const line=cart.find(x=>x.handle===p.handle&&x.size===size);if(line)line.qty=Math.min(10,line.qty+qty);else cart.push({handle:p.handle,size,qty});saveCart();document.getElementById('detail-message').textContent='Added to demo cart. You can review it from the Cart icon.';document.getElementById('detail-add-cart').textContent='Added to Cart ✓';};
   history.replaceState({demoProduct:handle},'','#product/'+handle);window.scrollTo(0,0);
  }
+ function openDemoCart(){const overlay=document.getElementById('shop-overlay'),title=document.getElementById('panel-title'),content=document.getElementById('panel-content');if(!overlay||!title||!content)return;title.textContent='Your Cart';if(!cart.length){content.innerHTML='<div class="cart-empty">Your cart is empty.<br><br><a href="#new" class="btn" id="continue-shopping">Continue Shopping</a></div>';}else{const rows=cart.map(x=>{const p=products.find(y=>y.handle===x.handle);if(!p)return '';return '<div class="cart-line"><img src="'+p.image+'" alt="'+p.title+'"><div><h3>'+p.title+'</h3><p>Size: '+x.size+'</p><p>'+money(p.price)+'</p><label style="font-size:11px">Qty <input data-demo-qty="'+x.handle+'" type="number" min="1" max="10" value="'+x.qty+'" style="width:52px;padding:5px"></label></div><button type="button" data-demo-remove="'+x.handle+'">Remove</button></div>'}).join('');const total=cart.reduce((n,x)=>{const p=products.find(y=>y.handle===x.handle);return n+(p?p.price*x.qty:0)},0);content.innerHTML=rows+'<div class="panel-total"><span>Demo subtotal</span><span>'+money(total)+'</span></div><p class="detail-message">Demo cart only. No order or payment will be created.</p><button class="btn panel-action" id="demo-checkout-disabled" type="button">Checkout coming soon</button>';document.getElementById('demo-checkout-disabled').onclick=()=>{const m=content.querySelector('.detail-message');if(m)m.textContent='Checkout is not connected yet. Your demo cart is saved on this device.';};}overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
  function back(){detail.classList.remove('active');main.style.display='block';if(footer)footer.style.display='';if(mobilebar)mobilebar.style.display='';history.replaceState({},'',location.pathname+location.search);window.scrollTo(0,0)}
  document.addEventListener('click',function(e){
+  const cartLink=e.target.closest('a[href="#demo-cart"],.mobilebar a:nth-child(4)');if(cartLink){e.preventDefault();e.stopPropagation();openDemoCart();return}
+  const remove=e.target.closest('[data-demo-remove]');if(remove){cart=cart.filter(x=>x.handle!==remove.getAttribute('data-demo-remove'));saveCart();openDemoCart();return}
+  const qtyInput=e.target.closest('[data-demo-qty]');if(qtyInput){const line=cart.find(x=>x.handle===qtyInput.getAttribute('data-demo-qty'));if(line){line.qty=Math.max(1,Math.min(10,Number(qtyInput.value)||1));saveCart();}return}
   const wish=e.target.closest('[data-demo-wish]');if(wish){e.preventDefault();e.stopPropagation();const h=wish.getAttribute('data-demo-wish');wishlist=wishlist.includes(h)?wishlist.filter(x=>x!==h):[...wishlist,h];localStorage.setItem('mrnovaa_demo_wishlist',JSON.stringify(wishlist));render();return}
   const wishLink=e.target.closest('a[href="#wishlist"]');if(wishLink){e.preventDefault();filter='';const saved=products.filter(p=>wishlist.includes(p.handle));grid.innerHTML=saved.length?saved.map(p=>'<article class="product" data-demo-handle="'+p.handle+'"><button type="button" class="heart demo-heart saved" data-demo-wish="'+p.handle+'" aria-label="Remove from wishlist">♥</button><a href="#product/'+p.handle+'" class="product-open" data-demo-open="'+p.handle+'"><img class="product-image" src="'+p.image+'" alt="'+p.title+'"><div class="tag">Wishlist</div><h3>'+p.title+'</h3><div class="price">'+money(p.price)+'</div></a></article>').join(''):'<p class="status">Your wishlist is empty. Tap the heart on a product to save it.</p>';const heading=document.querySelector('#new .sectionhead h2');if(heading)heading.textContent='My Wishlist';document.getElementById('new').scrollIntoView({behavior:'smooth'});return}
   const clear=e.target.closest('[data-demo-clear],#new .sectionhead .textlink');if(clear){e.preventDefault();filter='';const input=document.getElementById('searchInput');if(input)input.value='';render();document.getElementById('new').scrollIntoView({behavior:'smooth'});return}
   const a=e.target.closest('[data-demo-open]');if(a){e.preventDefault();open(a.getAttribute('data-demo-open'));return}
+  const cont=e.target.closest('#continue-shopping');if(cont){e.preventDefault();document.getElementById('shop-overlay').classList.remove('open');document.body.style.overflow='';document.getElementById('new').scrollIntoView({behavior:'smooth'});return}
   const b=e.target.closest('#detail-back');if(b){e.preventDefault();back();return}
   const cat=e.target.closest('.categories a,.side-links a');if(cat){const label=cat.textContent.trim().toLowerCase();const map={'shirts':'shirts','trousers':'trousers','kurtas':'kurtas','suits':'suits','suits & blazers':'suits','t-shirts':'t-shirts','accessories':'accessories','men':''};if(Object.prototype.hasOwnProperty.call(map,label)){e.preventDefault();filter=map[label];render();document.getElementById('new').scrollIntoView({behavior:'smooth'})}}
  });
  window.addEventListener('popstate',()=>{const m=location.hash.match(/^#product\/(.+)$/);if(m)open(decodeURIComponent(m[1]));else back()});
  const form=document.getElementById('searchForm');if(form)form.addEventListener('submit',e=>{e.preventDefault();filter=(document.getElementById('searchInput').value||'').trim().toLowerCase();render();document.getElementById('new').scrollIntoView({behavior:'smooth'})});
- render();
+ render();saveCart();
  const status=document.getElementById('shopify-status');if(status)status.textContent='Demo preview loaded: 7 sample fashion products. Cart and checkout are disabled.';
  const initial=location.hash.match(/^#product\/(.+)$/);if(initial)open(decodeURIComponent(initial[1]));
 })();
