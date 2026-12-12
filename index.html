@@ -208,6 +208,26 @@ main#home{padding-bottom:10px}
 .shop-overlay{display:none;position:fixed;inset:0;background:#160d17a8;z-index:100;justify-content:flex-end}
 .shop-overlay.open{display:flex}.shop-panel{background:#fff;width:min(440px,100%);height:100%;overflow:auto;padding:22px;box-shadow:-10px 0 35px #0002}.panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.panel-head h2{font:600 25px 'Playfair Display';margin:0;color:var(--purple)}.panel-head button{border:0;background:none;font-size:30px;cursor:pointer}.cart-line{display:grid;grid-template-columns:76px 1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}.cart-line img{width:76px;height:90px;object-fit:cover}.cart-line h3{font-size:13px;margin:0 0 5px}.cart-line p{font-size:11px;color:var(--muted);margin:3px 0}.cart-line button{border:0;background:none;color:var(--purple);cursor:pointer;font-size:11px}.panel-total{display:flex;justify-content:space-between;font-weight:700;margin:20px 0}.panel-action{width:100%;cursor:pointer}.wish-empty,.cart-empty{padding:35px 5px;text-align:center;color:var(--muted);font-size:13px}.product .heart.saved{color:#fff;background:var(--purple)}.product.hidden-by-filter{display:none}
 
+
+/* Mobile product-detail polish */
+@media(max-width:620px){
+ .product-detail{width:100%;margin:0 auto 72px;grid-template-columns:1fr;gap:0;min-height:0}
+ .product-detail.active{display:grid}
+ .detail-image{width:100%;max-height:58vh;aspect-ratio:4/4.6;object-fit:cover}
+ .detail-info{padding:20px 5% 28px}
+ .detail-back{min-height:42px;padding:8px 0;font-size:14px}
+ .detail-info h1{font-size:27px;line-height:1.2;margin:10px 0}
+ .detail-price{font-size:21px;margin:10px 0}
+ .detail-desc{font-size:13px;line-height:1.65}
+ .detail-options{margin:20px 0}
+ .detail-options select{width:100%;min-height:46px;font-size:15px}
+ .detail-buy{display:grid;grid-template-columns:76px 1fr;gap:10px}
+ .detail-buy input{width:100%;min-height:48px;font-size:16px;text-align:center}
+ .detail-buy .btn{min-height:48px;font-size:12px;padding:10px}
+ .detail-message{font-size:12px;line-height:1.5}
+}
+.product-open{display:block;cursor:pointer;touch-action:manipulation}
+.product-open img{pointer-events:none}
 </style>
 </head>
 <body>
@@ -378,7 +398,7 @@ main#home{padding-bottom:10px}
   {handle:'demo-essential-crew-neck-tshirt',title:'MR.NOVAA Essential Crew Neck T-Shirt',type:'T-Shirts',price:899,image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900&q=85',desc:'Temporary demo preview. Final fabric, fit and colour details will be added before launch.',sizes:['M','L','XL']},
   {handle:'demo-classic-leather-belt',title:'MR.NOVAA Classic Leather Belt',type:'Accessories',price:799,image:'https://images.unsplash.com/photo-1624222247344-550fb8c7f043?w=900&q=85',desc:'Temporary demo preview. Final material and size details will be added before launch.',sizes:['Standard']}
  ];
- const grid=document.getElementById('shopify-products'),main=document.querySelector('main'),detail=document.getElementById('product-detail'),footer=document.querySelector('.footer');
+ const grid=document.getElementById('shopify-products'),main=document.querySelector('main'),detail=document.getElementById('product-detail'),footer=document.querySelector('.footer'),mobilebar=document.querySelector('.mobilebar');
  if(!grid||!main||!detail)return;
  let filter='';
  const money=n=>'₹'+Number(n).toLocaleString('en-IN');
@@ -388,18 +408,18 @@ main#home{padding-bottom:10px}
  }
  function open(handle){
   const p=products.find(x=>x.handle===handle);if(!p)return;
-  main.style.display='none';detail.classList.add('active');if(footer)footer.style.display='none';
+  main.style.display='none';detail.classList.add('active');if(footer)footer.style.display='none';if(mobilebar)mobilebar.style.display='none';
   document.getElementById('detail-title').textContent=p.title;
   document.getElementById('detail-price').textContent=money(p.price);
   document.getElementById('detail-description').textContent=p.desc;
-  const im=document.getElementById('detail-image');im.src=p.image;im.alt=p.title;
+  const im=document.getElementById('detail-image');im.onerror=()=>{im.onerror=null;im.src='https://placehold.co/900x1100/f2edf2/60195f?text=MR.NOVAA';};im.src=p.image;im.alt=p.title;
   document.getElementById('detail-variant').innerHTML=p.sizes.map(x=>'<option>'+x+'</option>').join('');
   document.getElementById('detail-message').textContent='Demo preview only. Cart and checkout are not connected.';
   document.getElementById('detail-add-cart').textContent='Demo only — checkout disabled';
   document.getElementById('detail-add-cart').onclick=()=>{document.getElementById('detail-message').textContent='This is a demo product. Real ordering will be enabled after Shopify products are connected.'};
   history.replaceState({demoProduct:handle},'','#product/'+handle);window.scrollTo(0,0);
  }
- function back(){detail.classList.remove('active');main.style.display='block';if(footer)footer.style.display='';history.replaceState({},'',location.pathname+location.search);window.scrollTo(0,0)}
+ function back(){detail.classList.remove('active');main.style.display='block';if(footer)footer.style.display='';if(mobilebar)mobilebar.style.display='';history.replaceState({},'',location.pathname+location.search);window.scrollTo(0,0)}
  document.addEventListener('click',function(e){
   const a=e.target.closest('[data-demo-open]');if(a){e.preventDefault();open(a.getAttribute('data-demo-open'));return}
   const b=e.target.closest('#detail-back');if(b){e.preventDefault();back();return}
