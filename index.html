@@ -364,4 +364,53 @@ main#home{padding-bottom:10px}
  const query=`query MensFashionProducts { products(first:100, sortKey:BEST_SELLING) { nodes { id title handle description productType tags featuredImage { url altText } priceRange { minVariantPrice { amount currencyCode } } availableForSale variants(first:1){nodes{id title availableForSale}} } } }`;
  shopify(query).then(data=>{state.products=data.products?.nodes||[];if(!state.products.length){status.textContent='Connected, but no products are available to this Headless storefront. Check product publication.';return}renderProducts();status.textContent='Shopify connected. Search, categories, wishlist, cart and checkout are active.';const m=location.hash.match(/^#product\/(.+)$/);if(m)openProduct(decodeURIComponent(m[1]),false)}).catch(err=>{status.textContent='Shopify connection error: '+err.message;console.error(err)});
 })();</script>
+
+<script>
+/* Independent demo storefront boot: intentionally does not depend on Shopify config or the main app script. */
+(function(){
+ if(window.__MR_DEMO_BOOTED__)return;window.__MR_DEMO_BOOTED__=true;
+ const products=[
+  {handle:'demo-premium-oxford-shirt',title:'MR.NOVAA Premium Oxford Shirt',type:'Shirts',price:1499,image:'https://images.unsplash.com/photo-1603252109303-2751441dd157?w=900&q=85',desc:'Temporary demo preview. Final fabric, fit and colour details will be added before launch.',sizes:['M','L','XL']},
+  {handle:'demo-classic-tailored-trousers',title:'MR.NOVAA Classic Tailored Trousers',type:'Trousers',price:1799,image:'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=900&q=85',desc:'Temporary demo preview. Final fabric, fit and colour details will be added before launch.',sizes:['M','L','XL']},
+  {handle:'demo-premium-kurta',title:'MR.NOVAA Premium Kurta',type:'Kurtas',price:1299,image:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900&q=85',desc:'Temporary demo preview. Final fabric, fit and colour details will be added before launch.',sizes:['M','L','XL']},
+  {handle:'demo-signature-casual-shirt',title:'MR.NOVAA Signature Casual Shirt',type:'Shirts',price:1399,image:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=900&q=85',desc:'Temporary demo preview. Final fabric, fit and colour details will be added before launch.',sizes:['M','L','XL']},
+  {handle:'demo-modern-slim-fit-suit',title:'MR.NOVAA Modern Slim Fit Suit',type:'Suits',price:4999,image:'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=900&q=85',desc:'Temporary demo preview. Final fabric, fit and colour details will be added before launch.',sizes:['M','L','XL']},
+  {handle:'demo-essential-crew-neck-tshirt',title:'MR.NOVAA Essential Crew Neck T-Shirt',type:'T-Shirts',price:899,image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900&q=85',desc:'Temporary demo preview. Final fabric, fit and colour details will be added before launch.',sizes:['M','L','XL']},
+  {handle:'demo-classic-leather-belt',title:'MR.NOVAA Classic Leather Belt',type:'Accessories',price:799,image:'https://images.unsplash.com/photo-1624222247344-550fb8c7f043?w=900&q=85',desc:'Temporary demo preview. Final material and size details will be added before launch.',sizes:['Standard']}
+ ];
+ const grid=document.getElementById('shopify-products'),main=document.querySelector('main'),detail=document.getElementById('product-detail'),footer=document.querySelector('.footer');
+ if(!grid||!main||!detail)return;
+ let filter='';
+ const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+ function render(){
+  const list=products.filter(p=>!filter||p.type.toLowerCase().includes(filter)||p.title.toLowerCase().includes(filter));
+  grid.innerHTML=list.length?list.map(p=>'<article class="product" data-demo-handle="'+p.handle+'"><a href="#product/'+p.handle+'" class="product-open" data-demo-open="'+p.handle+'"><img class="product-image" src="'+p.image+'" alt="'+p.title+'" loading="lazy"><div class="tag">Demo preview</div><h3>'+p.title+'</h3><div class="price">'+money(p.price)+'</div></a></article>').join(''):'<p class="status">No demo products in this category.</p>';
+ }
+ function open(handle){
+  const p=products.find(x=>x.handle===handle);if(!p)return;
+  main.style.display='none';detail.classList.add('active');if(footer)footer.style.display='none';
+  document.getElementById('detail-title').textContent=p.title;
+  document.getElementById('detail-price').textContent=money(p.price);
+  document.getElementById('detail-description').textContent=p.desc;
+  const im=document.getElementById('detail-image');im.src=p.image;im.alt=p.title;
+  document.getElementById('detail-variant').innerHTML=p.sizes.map(x=>'<option>'+x+'</option>').join('');
+  document.getElementById('detail-message').textContent='Demo preview only. Cart and checkout are not connected.';
+  document.getElementById('detail-add-cart').textContent='Demo only — checkout disabled';
+  document.getElementById('detail-add-cart').onclick=()=>{document.getElementById('detail-message').textContent='This is a demo product. Real ordering will be enabled after Shopify products are connected.'};
+  history.replaceState({demoProduct:handle},'','#product/'+handle);window.scrollTo(0,0);
+ }
+ function back(){detail.classList.remove('active');main.style.display='block';if(footer)footer.style.display='';history.replaceState({},'',location.pathname+location.search);window.scrollTo(0,0)}
+ document.addEventListener('click',function(e){
+  const a=e.target.closest('[data-demo-open]');if(a){e.preventDefault();open(a.getAttribute('data-demo-open'));return}
+  const b=e.target.closest('#detail-back');if(b){e.preventDefault();back();return}
+  const cat=e.target.closest('.categories a,.side-links a');if(cat){const label=cat.textContent.trim().toLowerCase();const map={'shirts':'shirts','trousers':'trousers','kurtas':'kurtas','suits':'suits','suits & blazers':'suits','t-shirts':'t-shirts','accessories':'accessories','men':''};if(Object.prototype.hasOwnProperty.call(map,label)){e.preventDefault();filter=map[label];render();document.getElementById('new').scrollIntoView({behavior:'smooth'})}}
+ });
+ window.addEventListener('popstate',()=>{const m=location.hash.match(/^#product\/(.+)$/);if(m)open(decodeURIComponent(m[1]));else back()});
+ const form=document.getElementById('searchForm');if(form)form.addEventListener('submit',e=>{e.preventDefault();filter=(document.getElementById('searchInput').value||'').trim().toLowerCase();render();document.getElementById('new').scrollIntoView({behavior:'smooth'})});
+ render();
+ const status=document.getElementById('shopify-status');if(status)status.textContent='Demo preview loaded: 7 sample fashion products. Cart and checkout are disabled.';
+ const initial=location.hash.match(/^#product\/(.+)$/);if(initial)open(decodeURIComponent(initial[1]));
+})();
+</script>
+
 </body></html>
